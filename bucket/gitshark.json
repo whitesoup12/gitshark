@@ -6,7 +6,7 @@
   "architecture": {
     "64bit": {
       "url": "https://github.com/whitesoup12/gitshark/releases/download/v2.1.5/gitshark-v2.1.5-windows-x64-portable.zip",
-      "hash": "62ff23593b89ada46dd16fdd1df1e6c8345acf484fb503de802267e66b5b3f34"
+      "hash": "f75526ce91eaf1b6b840a996c539c0978251e4de7e825f374fdd0db5f8eb7738"
     }
   },
   "bin": "gitshark.exe",

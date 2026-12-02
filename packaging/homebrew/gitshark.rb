@@ -2,8 +2,8 @@ cask "gitshark" do
   arch arm: "aarch64", intel: "x64"
 
   version "2.1.5"
-  sha256 arm:   "7453eb9ffcc63d7e4ff592fdf78625136af4c489005329f06ba8269ccdc0ac8f",
-         intel: "e89f34d21e9902d6b02c3b95d6ad7730e2fb59c819eb9ff86f0ba652b76fd2e0"
+  sha256 arm:   "2088144a638270fd04eed239cea033910c6f901c476bdb515f9cef4d39e2649c",
+         intel: "f39bc92dc89b2ac8b957ed31e58bf3c57c15f49cabdc2fb45034e76b695c2e6c"
 
   url "https://github.com/whitesoup12/gitshark/releases/download/v#{version}/GitShark_#{version}_#{arch}.dmg"
   name "GitShark"
