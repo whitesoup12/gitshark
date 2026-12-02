@@ -7,7 +7,6 @@ import {
   Search,
   ChevronLeft,
   ChevronRight,
-  Code,
   Settings,
   Plus,
 } from "lucide-react";
@@ -15,7 +14,7 @@ import { OpenRepoDropdown } from "./OpenRepoDropdown";
 import { GitSharkLogo } from "@/components/common/GitSharkLogo";
 import { useSharkStore, computeSharkRank } from "@/store/useSharkStore";
 import { useCommandPaletteStore } from "@/store/useCommandPaletteStore";
-import { launchOrFocusCodeShark, pickRepositoryDirectory } from "@/lib/ipc";
+import { pickRepositoryDirectory } from "@/lib/ipc";
 import { ChumBucketButton } from "@/components/chum/ChumBucketButton";
 
 export const TabBar: React.FC = () => {
@@ -29,8 +28,6 @@ export const TabBar: React.FC = () => {
   } = useWorkspaceStore();
   const { openWisdom, stats } = useSharkStore();
   const rankInfo = computeSharkRank(stats);
-
-  const activeTab = tabs.find((t) => t.id === activeTabId);
 
   const tabsScrollRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
@@ -169,16 +166,6 @@ export const TabBar: React.FC = () => {
           >
             <Download className="w-3.5 h-3.5 text-sky-400" />
             <span className="hidden md:inline font-medium text-[11px]">Clone</span>
-          </button>
-
-          {/* CodeShark IDE Launcher Button */}
-          <button
-            onClick={() => launchOrFocusCodeShark(activeTab?.path || undefined)}
-            className="flex items-center gap-1.5 h-7 px-2.5 rounded text-xs text-cyan-300 hover:text-cyan-100 bg-cyan-950/40 hover:bg-cyan-900/50 border border-cyan-800/60 hover:border-cyan-700 transition-colors shadow-sm"
-            title={activeTab ? "Open Repository in CodeShark IDE (Ctrl+Alt+C)" : "Open CodeShark IDE (Ctrl+Alt+O)"}
-          >
-            <Code className="w-3.5 h-3.5 text-cyan-400" />
-            <span className="font-semibold text-[11px]">CodeShark</span>
           </button>
 
           <div className="h-4 w-[1px] bg-shark-800 mx-0.5" />

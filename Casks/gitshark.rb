@@ -1,7 +1,7 @@
 cask "gitshark" do
   arch arm: "aarch64", intel: "x64"
 
-  version "2.1.4"
+  version "2.1.5"
   sha256 arm:   "7453eb9ffcc63d7e4ff592fdf78625136af4c489005329f06ba8269ccdc0ac8f",
          intel: "e89f34d21e9902d6b02c3b95d6ad7730e2fb59c819eb9ff86f0ba652b76fd2e0"
 

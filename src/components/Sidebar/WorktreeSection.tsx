@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Tab, WorktreeItem } from "@/types";
 import { useWorkspaceStore } from "@/store/useWorkspaceStore";
 import { showConfirm } from "@/store/useDialogStore";
@@ -17,6 +17,7 @@ import {
   Check,
   Loader2,
   AlertTriangle,
+  RefreshCw,
 } from "lucide-react";
 
 interface WorktreeSectionProps {
@@ -40,6 +41,7 @@ export const WorktreeSection: React.FC<WorktreeSectionProps> = ({
     useWorkspaceStore();
 
   const [isPruning, setIsPruning] = useState(false);
+  const [isRefreshing, setIsRefreshing] = useState(false);
 
   const [isAdding, setIsAdding] = useState(false);
   const [newPath, setNewPath] = useState("");
@@ -50,6 +52,7 @@ export const WorktreeSection: React.FC<WorktreeSectionProps> = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [contextMenu, setContextMenu] = useState<ContextMenuState | null>(null);
   const [copiedPath, setCopiedPath] = useState(false);
+  const wasOpenRef = useRef(isOpen);
 
   // Fetch worktrees on mount if needed
   useEffect(() => {
@@ -57,6 +60,14 @@ export const WorktreeSection: React.FC<WorktreeSectionProps> = ({
       fetchWorktrees(tab.id);
     }
   }, [tab.id, tab.repoId, tab.worktrees, fetchWorktrees]);
+
+  // Refresh worktrees automatically when expanding the section
+  useEffect(() => {
+    if (isOpen && !wasOpenRef.current && tab.repoId) {
+      fetchWorktrees(tab.id);
+    }
+    wasOpenRef.current = isOpen;
+  }, [isOpen, tab.id, tab.repoId, fetchWorktrees]);
 
   // Close context menu on outside click
   useEffect(() => {
@@ -146,6 +157,17 @@ export const WorktreeSection: React.FC<WorktreeSectionProps> = ({
 
   const hasPrunable = worktrees.some((w) => w.is_prunable);
 
+  const handleRefresh = async (e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    if (!tab.repoId || isRefreshing) return;
+    setIsRefreshing(true);
+    try {
+      await fetchWorktrees(tab.id);
+    } finally {
+      setIsRefreshing(false);
+    }
+  };
+
   const handlePrune = async () => {
     if (isPruning) return;
     setIsPruning(true);
@@ -194,6 +216,17 @@ export const WorktreeSection: React.FC<WorktreeSectionProps> = ({
               <span>Prune</span>
             </button>
           )}
+
+          <button
+            onClick={handleRefresh}
+            disabled={isRefreshing}
+            className="p-1 rounded text-slate-400 hover:text-sky-300 hover:bg-shark-800 transition-colors disabled:opacity-50"
+            title="Refresh worktrees (git worktree list)"
+          >
+            <RefreshCw
+              className={`w-3 h-3 ${isRefreshing ? "animate-spin text-sky-400" : ""}`}
+            />
+          </button>
 
           <button
             onClick={(e) => {
@@ -484,6 +517,21 @@ export const WorktreeSection: React.FC<WorktreeSectionProps> = ({
               <Copy className="w-3.5 h-3.5 text-slate-400" />
             )}
             <span>Copy Worktree Path</span>
+          </button>
+
+          <button
+            onClick={() => {
+              handleRefresh();
+              setContextMenu(null);
+            }}
+            disabled={isRefreshing}
+            className="flex items-center gap-2 w-full px-3 py-1.5 hover:bg-shark-800 transition-colors text-left disabled:opacity-50"
+            title="Reload linked worktrees without fetching remotes"
+          >
+            <RefreshCw
+              className={`w-3.5 h-3.5 text-sky-400 ${isRefreshing ? "animate-spin" : ""}`}
+            />
+            <span>Refresh Worktrees</span>
           </button>
 
           {!contextMenu.worktree.is_main && !contextMenu.worktree.is_prunable && (
